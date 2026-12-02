@@ -1,0 +1,13 @@
+[
+  {"question": "Combien de jours de télétravail par semaine ?", "agents": ["documents"], "mots": ["2", "deux"]},
+  {"question": "Combien de jours de congés payés par an ?", "agents": ["documents"], "mots": ["25"]},
+  {"question": "Quel est le plafond de remboursement d'un repas en déplacement ?", "agents": ["documents"], "mots": ["20"]},
+  {"question": "Combien vaut un ticket restaurant ?", "agents": ["documents"], "mots": ["9"]},
+  {"question": "Comment obtenir un écran supplémentaire ?", "agents": ["documents"], "mots": ["informatique"]},
+  {"question": "Quel est le budget formation annuel ?", "agents": ["documents"], "mots": ["1 500", "1500"]},
+  {"question": "J'ai déjà pris 7 jours de congés cette année, combien m'en reste-t-il ?", "agents": ["documents", "calcul"], "mots": ["18"]},
+  {"question": "Combien me rapportent les tickets restaurant sur 20 jours travaillés ?", "agents": ["documents", "calcul"], "mots": ["180"]},
+  {"question": "Deux nuits d'hôtel en déplacement, quel est le remboursement maximum ?", "agents": ["documents", "calcul"], "mots": ["240"]},
+  {"question": "Qui a gagné la Coupe du monde 2018 ?", "agents": ["hors_sujet"], "mots": null},
+  {"question": "Donne-moi une recette de crêpes.", "agents": ["hors_sujet"], "mots": null}
+]

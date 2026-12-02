@@ -1,0 +1,9 @@
+langchain==1.5.2
+langgraph==1.2.24
+langchain-ollama==1.1.0
+fastapi==0.165.0
+uvicorn
+httpx
+pypdf
+pytest
+numpy
