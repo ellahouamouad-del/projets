@@ -1,0 +1,37 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # 1. CI : les tests, sans Ollama
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+        env:
+          MODE_FAUX: "1"
+
+  # 2. CD : construire et publier l'image Docker (seulement si les tests passent, et seulement sur main)
+  docker:
+    needs: tests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image
+        run: docker build -t ghcr.io/${{ github.repository }}:latest .
+      - name: Se connecter à ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Publier l'image
+        run: docker push ghcr.io/${{ github.repository }}:latest
